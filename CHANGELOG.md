@@ -7,6 +7,36 @@ title of each version.
 The history up to 3.1.2 was originally written in French and translated
 afterwards. File names under `src/` are French, and appear as they are.
 
+## [3.3.0] - 2026-12-04 - Jellyfin 12.x, Modern layout
+
+### Changed
+
+- The "Up next" dialog at the end of an episode is now a compact card. The
+  client made it 30em wide: close to half the screen on TV, where the
+  countdown, set as a heading, ran over two lines and the episode title was
+  cut. The episode title is now the main line (up to two lines), the
+  countdown and the media info (runtime, rating, end time) are secondary
+  text. On TV it takes about 28% of the screen width instead of 47%.
+- Its buttons follow the theme's hierarchy: "Start now" is the primary
+  action (white like Play on desktop and mobile; outlined glass at rest and
+  white when focused on TV, like Play and Pause), "Hide" is secondary,
+  without a background, like the player's other buttons. Both used to share
+  the same veil.
+- The "Skip intro / credits" button sits on the same right edge as the "Up
+  next" dialog: the client placed it at 6rem from the edge, three times
+  further than the dialog.
+- On TV, the "Skip" button takes the look of the other primary actions: a
+  white outline at rest, on a dark background so it stays readable over a
+  bright scene, then filled white, enlarged and glowing when focused.
+
+### Fixed
+
+- When the credits run to the end, the client shows "Up next" and "Skip
+  credits" at the same time, and the button landed on the dialog, hiding
+  the episode title. It now moves up above the dialog.
+- On a phone in portrait, the "Up next" dialog was wider than the screen
+  and was cut off on the left. It now fits the screen width.
+
 ## [3.2.11] - 2026-11-21 - Jellyfin 12.x, Modern layout
 
 ### Fixed
