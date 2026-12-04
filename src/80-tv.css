@@ -22,6 +22,9 @@
      devient un aplat presque opaque, comme sans backdrop-filter. */
   --glass: var(--glass-opaque);
   --glass-strong: var(--glass-opaque);
+
+  /* « A suivre » : le texte du client est deja grossi de 25 %. */
+  --upnext-scale: 0.88;
 }
 
 .emby-button.show-focus:focus,
@@ -71,6 +74,41 @@
 .layout-tv .videoOsdBottom .paper-icon-button-light.show-focus:focus {
   box-shadow: 0 0 36px rgb(var(--primary-canal) / 0.35) !important;
   transform: scale(1.08) !important;
+}
+
+/* « Passer l'intro / le generique » : une action principale, comme
+   Lecture et Pause, donc le meme filet blanc au repos. Mais il flotte sur
+   l'image, sans le degrade de l'OSD derriere lui : sur le voile clair des
+   boutons de la fiche, il disparaissait dans une scene claire. Il garde
+   donc un fond sombre. Vise, il prend le blanc plein, le zoom et le halo
+   des autres boutons principaux. */
+.layout-tv .skip-button {
+  background: rgb(var(--bg-raised-canal) / 0.72);
+  box-shadow: inset 0 0 0 2px rgb(var(--primary-canal) / 0.5), var(--shadow-float);
+}
+
+.layout-tv .skip-button.show-focus:focus {
+  box-shadow: 0 0 36px rgb(var(--primary-canal) / 0.35) !important;
+  transform: scale(1.08) !important;
+}
+
+/* « A suivre » (60-lecteur.css) : meme regle. Le client vise d'office
+   « Commencer maintenant » a l'ouverture ; au repos il est en verre cerne,
+   « Cacher » sans fond, comme les boutons secondaires de l'OSD. */
+.layout-tv .upNextDialog .btnStartNow:not(:focus) {
+  background: var(--veil-3);
+  box-shadow: inset 0 0 0 2px rgb(var(--primary-canal) / 0.5);
+  color: var(--text);
+}
+
+.layout-tv .upNextDialog .btnHide:not(:focus) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.layout-tv .upNextDialog .upNextDialog-button.show-focus:focus {
+  box-shadow: 0 0 36px rgb(var(--primary-canal) / 0.35) !important;
+  transform: scale(1.06) !important;
 }
 
 /* Pastilles de pistes de la fiche (21-champs) : le meme blanc plein, zoom et

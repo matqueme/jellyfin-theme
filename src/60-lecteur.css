@@ -102,23 +102,133 @@
   background: var(--bg);
 }
 
-/* « A suivre » en fin d'episode. */
+/* --- « A suivre » en fin d'episode ------------------------------------
+   Le client en fait un bandeau de 30em : pres de la moitie de l'ecran sur
+   TV, ou le compte a rebours en titre passe sur deux lignes et le titre
+   de l'episode est coupe ; plus large que l'ecran d'un telephone en
+   portrait, ou il deborde a gauche. On en fait une carte compacte : le
+   titre de l'episode est l'information principale, le compte a rebours
+   et les infos passent en texte secondaire.
+
+     .upNextContainer.upNextDialog
+       h2 .upNextDialog-nextVideoText      « Lecture ... dans 28 secondes »
+         .upNextDialog-countdownText
+       h3 .upNextDialog-title              serie - episode
+       .upNextDialog-mediainfo             duree, note, heure de fin
+       .upNextDialog-buttons
+         .btnStartNow                      principal
+         .btnHide                          secondaire
+
+   Les marges des trois premiers sont en style en ligne : d'ou les
+   !important. Marges exterieures en rem, et non en em comme le client :
+   la fenetre et le bouton « Passer » partagent ainsi le meme bord droit,
+   quelle que soit la taille du texte de la fenetre. */
 .upNextDialog {
   background: var(--bg-overlay);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow-float);
+  box-sizing: border-box;
+  flex-direction: column;
+  font-size: calc(var(--upnext-scale) * 1rem);
+  padding: 1em 1.15em 1.05em;
+  width: min(22.3em, calc(100vw - 4rem));
 }
 
+[dir="ltr"] .upNextContainer.upNextDialog {
+  margin: 0 2rem 2rem 0;
+}
+
+[dir="rtl"] .upNextContainer.upNextDialog {
+  margin: 0 0 2rem 2rem;
+}
+
+.upNextDialog-nextVideoText {
+  color: var(--text-2);
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 0.45em !important;
+}
+
+/* « 28 secondes » ne se coupe jamais en fin de ligne. */
 .upNextDialog-countdownText {
   color: var(--text);
   font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Deux lignes au plus, au lieu d'une seule coupee. */
+.upNextDialog-title {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  font-size: 1.1em;
+  font-weight: 700;
+  -webkit-line-clamp: 2;
+  line-height: 1.25;
+  margin: 0 0 0.35em !important;
+  white-space: normal;
+  width: auto;
+}
+
+/* L'heure de fin reste : le client l'ecrit en une phrase (« Se terminera
+   a 1:02 ») qu'aucune regle ne peut raccourcir, elle passe donc en petit
+   avec le reste. */
+.upNextDialog-mediainfo {
+  color: var(--text-2);
+  font-size: 0.82em;
+}
+
+.upNextDialog-buttons {
+  gap: 0.4em;
+  justify-content: flex-start;
+  margin-top: 0.9em !important;
+  width: auto;
+}
+
+.upNextDialog .upNextDialog-button {
+  border-radius: var(--r-pill);
+  font-size: 0.85em;
+  font-weight: 700;
+  margin: 0;
+  padding: 0.6em 1.25em;
+}
+
+/* « Commencer maintenant » : l'action principale, comme Lecture.
+   « Cacher » : secondaire, comme les boutons de l'OSD, transparent au
+   repos. Les deux portent .raised, que 20-boutons passe en voile : sans
+   ces regles, rien ne distinguait l'action principale. */
+.upNextDialog .btnStartNow,
+.upNextDialog .btnStartNow:focus {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.upNextDialog .btnHide,
+.upNextDialog .btnHide:focus {
+  background: transparent;
+  color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .upNextDialog .btnStartNow:hover {
+    background: var(--primary-hover);
+    box-shadow: var(--glow-primary);
+    color: var(--on-primary);
+  }
+
+  .upNextDialog .btnHide:hover {
+    background: var(--veil-2);
+  }
 }
 
 /* --- « Passer l'intro / le generique » --------------------------------
    Bouton du client (segments de media, fournis ici par Intro Skipper),
    pose en position fixe sur body, en bas a droite, au-dessus de l'OSD.
    Le client le montre et le cache par .skip-button-hidden (opacite) et
-   .hide : on n'y touche pas, on ne fait que l'habiller. */
+   .hide : on n'y touche pas, on ne fait que l'habiller.
+
+   Le client le place a 6rem du bord droit, trois fois plus loin que
+   « A suivre » : il est ramene a 2rem, sur le meme bord qu'elle. */
 .skip-button {
   background: var(--glass-opaque);
   border-radius: var(--r-pill);
@@ -128,7 +238,17 @@
   font-size: 1.05em;
   font-weight: 700;
   gap: 0.4em;
+  margin-right: 2rem;
   padding: 0.75em 1.4em;
+}
+
+/* Quand le generique va jusqu'a la fin, le client montre « A suivre » en
+   meme temps que « Passer le generique », et le bouton tombait sur la
+   fenetre, dont il cachait le titre. Il remonte alors au-dessus d'elle.
+   11em : la hauteur de la fenetre avec un titre sur deux lignes, dans sa
+   propre taille de texte (--upnext-scale). */
+body:has(.upNextDialog:not(.hide):not(.upNextDialog-hidden)) .skip-button-container {
+  bottom: calc(3rem + 11rem * var(--upnext-scale));
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {

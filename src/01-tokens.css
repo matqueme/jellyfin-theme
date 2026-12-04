@@ -120,6 +120,12 @@
      defaut, « Lecture » quand l'interface est en francais (:lang(fr), posee
      sur <html> par le client). */
   --play-label: "Play";
+
+  /* Taille du texte de la fenetre « A suivre », en rem : toute la fenetre
+     est en em, ce facteur l'agrandit ou la reduit d'un bloc. Le bouton
+     « Passer » le lit aussi, pour se placer au-dessus d'elle. Reduit sur
+     TV (80-tv.css), ou le client grossit deja tout le texte de 25 %. */
+  --upnext-scale: 1.1;
 }
 
 :root:lang(fr) {
