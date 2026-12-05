@@ -178,6 +178,10 @@
   width: 100%;
 }
 
+.trackSelections .selectContainer select.detailTrackSelect:not([disabled]) {
+  cursor: pointer;
+}
+
 .trackSelections .selectContainer select.detailTrackSelect:hover {
   background: rgb(255 255 255 / 0.22);
 }

@@ -65,8 +65,10 @@
   color: var(--on-primary);
 }
 
-.videoOsdBottom .btnPause:hover {
+.videoOsdBottom .btnPause:hover,
+.videoOsdBottom .btnPause:focus-visible {
   background: var(--primary-hover);
+  box-shadow: var(--glow-primary);
   color: var(--on-primary);
 }
 

@@ -7,6 +7,17 @@ title of each version.
 The history up to 3.1.2 was originally written in French and translated
 afterwards. File names under `src/` are French, and appear as they are.
 
+## [3.3.1] - 2026-12-05 - Jellyfin 12.x, Modern layout
+
+### Fixed
+
+- Desktop player: the Play/Pause button had no visible hover. It went from
+  `#f4f4f5` to `#ffffff`, which the eye cannot tell apart. It now gets the
+  same glow as the Play button on the item page, on hover and keyboard focus.
+- Item page, desktop: the Audio and Subtitles pills had no pointer cursor.
+  Selectable tracks now show it; single, read-only tracks keep the default
+  cursor.
+
 ## [3.3.0] - 2026-12-04 - Jellyfin 12.x, Modern layout
 
 ### Changed
