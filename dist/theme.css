@@ -1,6 +1,6 @@
 /* =====================================================================
    Theme Jellyfin, par matqueme
-   Version 3.3.1, pour Jellyfin 12.x, layout Modern
+   Version 3.3.2, pour Jellyfin 12.x, layout Modern
 
    FICHIER CONSTRUIT : NE PAS EDITER.
    Genere par build.py depuis src/. Toute modification faite ici sera
@@ -990,6 +990,89 @@ a[data-role="button"]:focus {
   right: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
+}
+
+/* Menu des pistes (Audio, Sous-titres, Source, Video) : un select natif
+   dont la liste est dessinee par le navigateur. Chrome 135+ laisse la
+   restyler (appearance: base-select) : liste en verre, coins arrondis,
+   coche de l'option choisie. Reserve aux appareils a souris : sur tactile
+   et dans les navigateurs sans base-select (Safari, TV Tizen), le menu
+   natif reste tel quel, sans rien casser. Pas de fleche propre au select :
+   le client en place deja une, a droite. */
+@media (hover: hover) and (pointer: fine) {
+  @supports (appearance: base-select) {
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled]),
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled])::picker(select) {
+      appearance: base-select;
+    }
+
+    /* En base-select, le texte de la pastille est un contenu interne que
+       text-overflow n'atteint pas. Le « ... » vient donc de line-clamp : le
+       texte peut passer a la ligne (white-space: normal et word-break: break-all :
+       sans lui, le mot qui ne tient pas passe sur la 2e ligne cachee et la
+       pastille reste a moitie vide), il est plafonne a une ligne et le client en
+       met le « ... ». La hauteur est fixee, line-height egal : la 2e ligne,
+       cachee, ne deborde pas dans le padding. */
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled]) {
+      box-sizing: border-box;
+      display: -webkit-box;
+      height: 2.4rem;
+      line-clamp: 1;
+      line-height: 2.4rem;
+      padding-bottom: 0;
+      padding-top: 0;
+      white-space: normal;
+      word-break: break-all;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+    }
+
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled])::picker-icon {
+      display: none;
+    }
+
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled])::picker(select) {
+      background: var(--glass-strong);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 0;
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-float);
+      margin: 0.4rem 0; /* un ecart des deux cotes : le menu peut s'ouvrir vers le haut */
+      max-height: min(24rem, 60vh);
+      min-width: anchor-size(width);
+      padding: 0.4rem;
+    }
+
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled]) option {
+      background: transparent;
+      border-radius: var(--r-sm);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 500;
+      line-height: normal; /* sinon celle de la pastille, 2.4rem */
+      padding: 0.55em 0.8em;
+      white-space: normal;
+    }
+
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled]) option:hover,
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled]) option:focus-visible {
+      background: var(--veil-3);
+    }
+
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled]) option:checked {
+      background: var(--veil-2);
+      font-weight: 600;
+    }
+
+    /* Coche a droite, la place etant reservee meme quand elle est vide. */
+    .trackSelections .selectContainer select.detailTrackSelect:not([disabled]) option::checkmark {
+      color: var(--text);
+      order: 1;
+      margin-left: auto;
+      padding-left: 0.8em;
+    }
+  }
 }
 
 /* Petit ecran : une pastille par ligne. .layout-mobile pour le telephone,

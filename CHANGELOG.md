@@ -7,6 +7,19 @@ title of each version.
 The history up to 3.1.2 was originally written in French and translated
 afterwards. File names under `src/` are French, and appear as they are.
 
+## [3.3.2] - 2026-12-05 - Jellyfin 12.x, Modern layout
+
+### Changed
+
+- Item page, desktop: the list that opens from the Audio and Subtitles pills
+  (and Source/Video) is now themed: glass panel, rounded corners, highlighted
+  hover, checkmark on the current choice, opening above or below with a gap.
+  It uses `appearance: base-select` (Chrome/Edge 135+) and only on mouse
+  devices: touch screens, other browsers and the Tizen TV app keep their
+  native menu. The pill text still ends with an ellipsis before the arrow
+  (`line-clamp`, since `text-overflow` does not reach the select's inner text
+  in `base-select`).
+
 ## [3.3.1] - 2026-12-05 - Jellyfin 12.x, Modern layout
 
 ### Fixed
