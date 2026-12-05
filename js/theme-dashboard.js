@@ -53,6 +53,18 @@
 
     window.addEventListener('hashchange', appliquer);
     window.addEventListener('popstate', appliquer);
+
+    // Le routeur du client 12 navigue avec history.pushState/replaceState,
+    // qui ne declenchent ni hashchange ni popstate : sans ceci, le theme
+    // n'apparaissait qu'apres un rechargement (F5).
+    ['pushState', 'replaceState'].forEach(function (nom) {
+        var origine = history[nom];
+        history[nom] = function () {
+            var retour = origine.apply(this, arguments);
+            appliquer();
+            return retour;
+        };
+    });
     if (document.body) {
         appliquer();
     } else {

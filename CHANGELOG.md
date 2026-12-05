@@ -7,6 +7,16 @@ title of each version.
 The history up to 3.1.2 was originally written in French and translated
 afterwards. File names under `src/` are French, and appear as they are.
 
+## [3.3.3] - 2026-12-05 - Jellyfin 12.x, Modern layout
+
+### Fixed
+
+- Dashboard: the theme now applies as soon as you open an admin page, without
+  a manual reload. The client router navigates with `history.pushState`, which
+  fires neither `hashchange` nor `popstate`, so `js/theme-dashboard.js` only
+  noticed the page on a full reload. It now also hooks `pushState` and
+  `replaceState`.
+
 ## [3.3.2] - 2026-12-05 - Jellyfin 12.x, Modern layout
 
 ### Changed
